@@ -1,86 +1,257 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8"/>
-<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Next Paws Innovations — Portal Selection</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"/>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-html{font-size:15px;-webkit-font-smoothing:antialiased}
-body{font-family:'DM Sans',system-ui,sans-serif;color:#0D1F35;min-height:100vh;overflow-x:hidden}
-:root{
-  --navy:#0B1E3A;--navy-2:#122848;--navy-3:#1A3460;
-  --blue:#1558C0;--blue-l:#1E6EE8;
-  --green:#0A9E65;--green-l:#0DB872;
-  --border:rgba(255,255,255,0.12);
-  --shadow-lg:0 4px 16px rgba(13,31,53,0.12),0 12px 40px rgba(13,31,53,0.10);
-  --radius:12px;--radius-sm:8px;--radius-lg:16px;
-}
-body{background:var(--navy);position:relative}
-body::before{content:'';position:fixed;inset:0;background:radial-gradient(ellipse 700px 600px at 15% 15%,rgba(30,110,232,0.16) 0%,transparent 65%),radial-gradient(ellipse 700px 600px at 85% 85%,rgba(13,184,114,0.12) 0%,transparent 65%);pointer-events:none}
-.wrap{position:relative;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:60px 24px;gap:44px}
-.brand{display:flex;align-items:center;gap:14px}
-.brand-mark{width:52px;height:52px;background:#fff;border-radius:13px;display:flex;align-items:center;justify-content:center;flex-shrink:0;overflow:hidden;padding:4px;box-shadow:var(--shadow-lg)}
-.brand-mark img{width:100%;height:100%;object-fit:contain;display:block}
-.brand-name{font-size:19px;font-weight:600;color:#fff;letter-spacing:-0.3px}
-.brand-sub{font-size:11px;color:rgba(255,255,255,0.45);margin-top:2px;text-transform:uppercase;letter-spacing:0.5px}
-h1{font-size:34px;font-weight:600;color:#fff;letter-spacing:-0.7px;text-align:center}
-.cards{display:grid;grid-template-columns:1fr 1fr;gap:22px;width:100%;max-width:920px}
-@media(max-width:760px){.cards{grid-template-columns:1fr}}
-.card{background:rgba(255,255,255,0.04);border:1px solid var(--border);border-radius:var(--radius-lg);padding:28px;display:flex;flex-direction:column;min-height:260px;transition:border-color 0.18s,background 0.18s}
-.card:hover{border-color:rgba(255,255,255,0.24);background:rgba(255,255,255,0.06)}
-.card-icon{width:52px;height:52px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:24px;margin-bottom:18px}
-.card-icon.green{background:rgba(13,184,114,0.18)}
-.card-icon.blue{background:rgba(30,110,232,0.18)}
-.card-title{font-size:19px;font-weight:600;color:#fff;letter-spacing:-0.3px;margin-bottom:8px}
-.card-desc{font-size:13px;color:rgba(255,255,255,0.55);line-height:1.6;flex:1}
-.card-desc a{color:rgba(255,255,255,0.8)}
-.demo{background:rgba(0,0,0,0.22);border-radius:var(--radius-sm);padding:11px 14px;margin:18px 0 16px}
-.demo-lbl{font-size:10px;font-weight:600;color:rgba(255,255,255,0.4);text-transform:uppercase;letter-spacing:0.5px;margin-bottom:3px}
-.demo-val{font-size:12.5px;color:rgba(255,255,255,0.75);font-family:'DM Mono',ui-monospace,monospace}
-.card-cta{font-size:14px;font-weight:600;display:inline-flex;align-items:center;gap:6px;text-decoration:none}
-.card-cta.green{color:var(--green-l)}
-.card-cta.blue{color:var(--blue-l)}
-.card-cta:hover{gap:9px}
-.foot{max-width:640px;text-align:center;font-size:12.5px;line-height:1.7;color:rgba(255,255,255,0.4)}
-.foot strong{color:rgba(255,255,255,0.6)}
+  /* ArkBio palette (taken from arkbio.com.au CSS variables) */
+  :root {
+    --navy: hsl(210 52% 23%);        /* --primary */
+    --navy-deep: hsl(205 45% 13%);   /* --teal-ink */
+    --green: hsl(152 55% 30%);       /* --secondary */
+    --green-glow: hsl(152 55% 44%);  /* brighter green for blobs/glow */
+    --ember: hsl(22 85% 62%);        /* --ember */
+    --ember-soft: hsl(30 82% 78%);   /* --ember-soft */
+    --sky: hsl(205 70% 58%);         /* light tint of ArkBio navy */
+    --white: #fff;
+    --ease: cubic-bezier(.22,.61,.36,1);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; }
+  body {
+    font-family: "Inter", system-ui, sans-serif;
+    background: var(--navy);
+    color: var(--white);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .home {
+    position: relative;
+    isolation: isolate;
+    min-height: 100dvh;
+    overflow: hidden;
+    overflow: clip; /* clip can't be scrolled by focus/scrollIntoView */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 16px;
+    background: var(--navy);
+  }
+
+  /* ---------- Soft blurred colour blobs ---------- */
+  .blob {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(70px);
+    pointer-events: none;
+    z-index: -1;
+    transition: opacity .45s var(--ease), transform .65s var(--ease);
+  }
+  /* top-left ember (OneBlood's pink/purple) */
+  .blob.ember {
+    width: 70vh; height: 70vh; top: 0; left: 0;
+    background: radial-gradient(circle at 60% 60%, var(--ember) 0%, var(--ember-soft) 35%, transparent 70%);
+    opacity: .85;
+    transform: translate(-30%, -40%);
+    animation: drift-a 18s ease-in-out infinite alternate;
+  }
+  /* bottom-left green (staff side) */
+  .blob.green {
+    width: 75vh; height: 75vh; left: 0; bottom: 0;
+    background: radial-gradient(circle, var(--green-glow) 0%, hsl(152 55% 38% / .8) 35%, transparent 70%);
+    transform: translate(-30%, 45%);
+  }
+  /* right sky (clinic side) */
+  .blob.sky {
+    width: 110vh; height: 110vh; top: 0; right: 0;
+    background: radial-gradient(circle at 40% 45%, var(--sky) 0%, hsl(205 65% 45% / .7) 35%, transparent 68%);
+    transform: translate(42%, -8%);
+    animation: drift-b 22s ease-in-out infinite alternate;
+  }
+  @keyframes drift-a { to { translate: 3vw 2vh; } }
+  @keyframes drift-b { to { translate: -2vw 3vh; } }
+
+  /* ---------- Photos revealed on hover ---------- */
+  .person {
+    position: absolute;
+    bottom: 0;
+    height: 92vh;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+    pointer-events: none;
+    z-index: -1;
+    opacity: 0;
+    mix-blend-mode: luminosity;
+    -webkit-mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 35%, transparent 100%);
+            mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 35%, transparent 100%);
+    transition: opacity .45s var(--ease), transform .65s var(--ease);
+  }
+  .person.staff  { left: 0;  transform: translateX(-22%) translateX(-3rem); }
+  .person.clinic { right: 0; transform: translateX(24%) translateX(3rem); }
+
+  /* Hover states (driven by data-active on .home) */
+  .home[data-active="staff"]  .blob.ember,
+  .home[data-active="clinic"] .blob.ember { opacity: 0; }
+  .home[data-active="staff"]  .blob.sky   { transform: translate(100%, -8%); }
+  .home[data-active="staff"]  .person.staff  { opacity: .6; transform: translateX(-22%); }
+  .home[data-active="clinic"] .blob.green { opacity: 0; }
+  .home[data-active="clinic"] .person.clinic { opacity: .6; transform: translateX(24%); }
+
+  /* ---------- Settings gear (top-right, rotates on hover) ---------- */
+  .settings {
+    position: absolute; top: 14px; right: 14px; z-index: 10;
+    width: 26px; height: 26px; color: var(--white); opacity: .85;
+    transition: transform .3s var(--ease), opacity .3s;
+  }
+  .settings:hover, .settings:focus-visible { transform: rotate(90deg); opacity: 1; }
+  .settings svg { width: 100%; height: 100%; }
+
+  /* ---------- Content ---------- */
+  .content {
+    position: relative; z-index: 1;
+    flex: 1;
+    width: min(100%, 820px);
+    display: flex; flex-direction: column; align-items: center; justify-content: space-evenly;
+    text-align: center;
+    gap: 32px;
+    animation: rise 1s var(--ease) both;
+  }
+  @keyframes rise { from { opacity: 0; transform: translateY(40px); } }
+
+  .tagline {
+    font-family: "Fraunces", Georgia, serif;
+    font-weight: 500;
+    font-size: clamp(30px, 4.6vw, 48px);
+    letter-spacing: -.01em;
+  }
+  .tagline span:nth-child(1) { color: hsl(152 55% 58%); }
+  .tagline span:nth-child(2) { color: hsl(205 75% 72%); }
+  .tagline span:nth-child(3) { color: var(--ember); }
+
+  .brand {
+    display: flex; align-items: center; gap: clamp(16px, 2.5vw, 28px);
+  }
+  .brand .mark {
+    width: clamp(84px, 12vw, 150px); aspect-ratio: 1;
+    background: #fff; border-radius: 26%;
+    display: grid; place-items: center; overflow: hidden;
+    box-shadow: 0 20px 60px -20px hsl(205 45% 8% / .6);
+  }
+  .brand .mark img { width: 86%; height: 86%; object-fit: cover; object-position: center 38%; }
+  .brand .words { text-align: left; }
+  .brand .name {
+    font-family: "Fraunces", Georgia, serif;
+    font-weight: 600;
+    font-size: clamp(64px, 12vw, 150px);
+    line-height: .9;
+    letter-spacing: -.035em;
+  }
+  .brand .sub {
+    margin-top: 10px;
+    font-weight: 600;
+    font-size: clamp(11px, 1.3vw, 15px);
+    letter-spacing: .22em;
+    text-transform: uppercase;
+    line-height: 1.35;
+  }
+  .brand .sub small { display: block; font-weight: 500; opacity: .7; letter-spacing: .18em; }
+
+  .chooser p.label { font-size: 20px; margin-bottom: 32px; opacity: .95; }
+  .paths { display: flex; gap: 20px; justify-content: center; }
+  .paths a {
+    display: inline-flex; align-items: center; justify-content: center;
+    padding: 17px 27px;
+    border-radius: 1000px;
+    border: 1px solid var(--white);
+    background: hsl(0 0% 100% / .1);
+    color: var(--white);
+    font-size: 17px; font-weight: 400; letter-spacing: .02em; line-height: 1;
+    text-transform: uppercase; text-decoration: none; white-space: nowrap;
+    transition: background-color .3s, box-shadow .3s, border-color .3s;
+  }
+  .paths a[data-path="staff"]:hover,
+  .paths a[data-path="staff"]:focus-visible {
+    background: var(--green-glow);
+    border-color: transparent;
+    box-shadow: 0 0 20px 10px hsl(152 55% 44% / .45);
+    outline: none;
+  }
+  .paths a[data-path="clinic"]:hover,
+  .paths a[data-path="clinic"]:focus-visible {
+    background: var(--sky);
+    border-color: transparent;
+    box-shadow: 0 0 20px 10px hsl(205 70% 58% / .45);
+    outline: none;
+  }
+  .note { margin-top: 28px; font-size: 14px; opacity: .75; line-height: 1.5; }
+  .note a { color: inherit; text-underline-offset: 3px; }
+  .note a:hover { color: var(--ember-soft); }
+
+  @media (max-width: 719px) {
+    .paths { flex-direction: column; }
+    .person { display: none; }
+    .chooser p.label { margin-bottom: 16px; }
+    .brand { flex-direction: column; }
+    .brand .words { text-align: center; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
 </style>
 </head>
 <body>
-<div class="wrap">
-  <div class="brand">
-    <div class="brand-mark"><img src="uploads/nextpaws-logo.png" alt="Next Paws Innovations"/></div>
-    <div>
-      <div class="brand-name">Next Paws Innovations</div>
-      <div class="brand-sub">Victorian Animal Biobank</div>
+<main class="home" data-active="">
+  <!-- Staff sign-in shortcut (update href) -->
+  <a class="settings" href="Admin%20Dashboard.html" aria-label="Staff sign in">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+  </a>
+
+  <!-- Background effects -->
+  <div class="blob ember" aria-hidden="true"></div>
+  <div class="blob green" aria-hidden="true"></div>
+  <div class="blob sky" aria-hidden="true"></div>
+  <img class="person staff" src="https://arkbio.com.au/assets/hero-dog-CirErKpi.jpg" alt="" aria-hidden="true">
+  <img class="person clinic" src="https://arkbio.com.au/__l5e/assets-v1/d8491fd4-d3c5-45ae-be46-8d921b83e764/vet-golden-retriever.png" alt="" aria-hidden="true">
+
+  <div class="content">
+    <p class="tagline"><span>bank,</span> <span>protect,</span> <span>heal.</span></p>
+
+    <div class="brand">
+      <div class="mark"><img src="uploads/arkbio-logo.png" alt="ArkBio logo"></div>
+      <div class="words">
+        <h1 class="name">ArkBio</h1>
+        <p class="sub">Victorian<br>Animal Biobank<small>by Next Paws Innovations</small></p>
+      </div>
+    </div>
+
+    <div class="chooser">
+      <p class="label">Choose your portal</p>
+      <div class="paths">
+        <a href="Admin%20Dashboard.html" data-path="staff">I’m ArkBio staff</a>
+        <a href="Clinic%20Portal.html" data-path="clinic">I’m a partner clinic</a>
+      </div>
+      <p class="note">Clinic portal is for approved partner clinics. No account yet?
+        Email <a href="mailto:nextpawsinnovations@gmail.com">nextpawsinnovations@gmail.com</a> to start.</p>
     </div>
   </div>
-  <h1>Choose your portal</h1>
-  <div class="cards">
-    <div class="card">
-      <div class="card-icon green">📊</div>
-      <div class="card-title">Next Paws Biobank</div>
-      <div class="card-desc">Internal staff dashboard — donor profiles, blood inventory, blood drives, experiment log, and clinic order management.</div>
-      <div class="demo">
-        <div class="demo-lbl">Demo login</div>
-        <div class="demo-val">admin@nextpaws.com.au · npaws2025</div>
-      </div>
-      <a class="card-cta green" href="Admin%20Dashboard.html">Open dashboard →</a>
-    </div>
-    <div class="card">
-      <div class="card-icon blue">🏥</div>
-      <div class="card-title">Clinic Portal</div>
-      <div class="card-desc">For approved partner clinics that have an account. If you don't have one, please email <a href="mailto:nextpawsinnovations@gmail.com">nextpawsinnovations@gmail.com</a> to start.</div>
-      <div class="demo">
-        <div class="demo-lbl">Demo login</div>
-        <div class="demo-val">admin@maec.com.au · clinic2025</div>
-      </div>
-      <a class="card-cta blue" href="Clinic%20Portal.html">Open portal →</a>
-    </div>
-  </div>
-  <p class="foot">The two portals share live data through the ArkBio API — add a partner or update stock in the dashboard and it appears in the clinic portal automatically. <strong>Approved clinics are created in the admin dashboard</strong> under Partners &amp; clinics.</p>
-</div>
+</main>
+
+<script>
+  // Mirror hovered/focused button onto <main data-active> to drive the background effects
+  const home = document.querySelector('.home');
+  document.querySelectorAll('.paths a').forEach(a => {
+    const on = () => home.dataset.active = a.dataset.path;
+    const off = () => home.dataset.active = '';
+    a.addEventListener('mouseenter', on);
+    a.addEventListener('focus', on);
+    a.addEventListener('mouseleave', off);
+    a.addEventListener('blur', off);
+  });
+</script>
 </body>
 </html>

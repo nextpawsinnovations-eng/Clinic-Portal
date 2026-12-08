@@ -1,0 +1,157 @@
+import { useState } from "react";
+
+/**
+ * ArkBio portal chooser — OneBlood-style splash with ArkBio colours.
+ * Self-contained: all styles live in the <style> block below (scoped under .ab-home).
+ * STAFF_HREF / CLINIC_HREF: point these at the existing dashboard and clinic-portal routes.
+ */
+const STAFF_HREF = "/dashboard";
+const CLINIC_HREF = "/clinic-portal";
+
+const IMG = {
+  logo: "https://arkbio.com.au/__l5e/assets-v1/a8bdb1ec-0f1f-4505-a55a-c70f2073bf2a/arkbio-logo.png",
+  staff: "https://arkbio.com.au/assets/hero-dog-CirErKpi.jpg",
+  clinic: "https://arkbio.com.au/__l5e/assets-v1/d8491fd4-d3c5-45ae-be46-8d921b83e764/vet-golden-retriever.png",
+};
+
+type Path = "" | "staff" | "clinic";
+
+export default function PortalChooser() {
+  const [active, setActive] = useState<Path>("");
+  const bind = (p: Path) => ({
+    onMouseEnter: () => setActive(p),
+    onFocus: () => setActive(p),
+    onMouseLeave: () => setActive(""),
+    onBlur: () => setActive(""),
+  });
+
+  return (
+    <main className="ab-home" data-active={active}>
+      <style>{CSS}</style>
+
+      <a className="ab-settings" href={STAFF_HREF} aria-label="Staff sign in">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+          <circle cx="12" cy="12" r="3" />
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+        </svg>
+      </a>
+
+      <div className="ab-blob ab-ember" aria-hidden="true" />
+      <div className="ab-blob ab-green" aria-hidden="true" />
+      <div className="ab-blob ab-sky" aria-hidden="true" />
+      <img className="ab-person ab-staff" src={IMG.staff} alt="" aria-hidden="true" />
+      <img className="ab-person ab-clinic" src={IMG.clinic} alt="" aria-hidden="true" />
+
+      <div className="ab-content">
+        <p className="ab-tagline"><span>bank,</span> <span>protect,</span> <span>heal.</span></p>
+
+        <div className="ab-brand">
+          <div className="ab-mark"><img src={IMG.logo} alt="ArkBio logo" /></div>
+          <div className="ab-words">
+            <h1 className="ab-name">ArkBio</h1>
+            <p className="ab-sub">Victorian<br />Animal Biobank<small>by Next Paws Innovations</small></p>
+          </div>
+        </div>
+
+        <div>
+          <p className="ab-label">Choose your portal</p>
+          <div className="ab-paths">
+            <a href={STAFF_HREF} data-path="staff" {...bind("staff")}>I’m ArkBio staff</a>
+            <a href={CLINIC_HREF} data-path="clinic" {...bind("clinic")}>I’m a partner clinic</a>
+          </div>
+          <p className="ab-note">
+            Clinic portal is for approved partner clinics. No account yet? Email{" "}
+            <a href="mailto:nextpawsinnovations@gmail.com">nextpawsinnovations@gmail.com</a> to start.
+          </p>
+        </div>
+      </div>
+    </main>
+  );
+}
+
+const CSS = `
+.ab-home{
+  --navy:hsl(210 52% 23%);--green-glow:hsl(152 55% 44%);--ember:hsl(22 85% 62%);
+  --ember-soft:hsl(30 82% 78%);--sky:hsl(205 70% 58%);--ease:cubic-bezier(.22,.61,.36,1);
+  position:relative;isolation:isolate;min-height:100dvh;overflow:hidden;overflow:clip;
+  display:flex;flex-direction:column;align-items:center;padding:16px;
+  background:var(--navy);color:#fff;font-family:"Inter",system-ui,sans-serif;-webkit-font-smoothing:antialiased;
+}
+.ab-home *{box-sizing:border-box}
+.ab-home p,.ab-home h1{margin:0}
+
+.ab-blob{position:absolute;border-radius:50%;filter:blur(70px);pointer-events:none;z-index:-1;
+  transition:opacity .45s var(--ease),transform .65s var(--ease)}
+.ab-ember{width:70vh;height:70vh;top:0;left:0;opacity:.85;transform:translate(-30%,-40%);
+  background:radial-gradient(circle at 60% 60%,var(--ember) 0%,var(--ember-soft) 35%,transparent 70%);
+  animation:ab-drift-a 18s ease-in-out infinite alternate}
+.ab-green{width:75vh;height:75vh;left:0;bottom:0;transform:translate(-30%,45%);
+  background:radial-gradient(circle,var(--green-glow) 0%,hsl(152 55% 38%/.8) 35%,transparent 70%)}
+.ab-sky{width:110vh;height:110vh;top:0;right:0;transform:translate(42%,-8%);
+  background:radial-gradient(circle at 40% 45%,var(--sky) 0%,hsl(205 65% 45%/.7) 35%,transparent 68%);
+  animation:ab-drift-b 22s ease-in-out infinite alternate}
+@keyframes ab-drift-a{to{translate:3vw 2vh}}
+@keyframes ab-drift-b{to{translate:-2vw 3vh}}
+
+.ab-person{position:absolute;bottom:0;height:92vh;aspect-ratio:3/4;object-fit:cover;pointer-events:none;z-index:-1;
+  opacity:0;mix-blend-mode:luminosity;
+  -webkit-mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 35%,transparent 100%);
+  mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 35%,transparent 100%);
+  transition:opacity .45s var(--ease),transform .65s var(--ease)}
+.ab-staff{left:0;transform:translateX(-22%) translateX(-3rem)}
+.ab-clinic{right:0;transform:translateX(24%) translateX(3rem)}
+
+.ab-home[data-active="staff"] .ab-ember,.ab-home[data-active="clinic"] .ab-ember{opacity:0}
+.ab-home[data-active="staff"] .ab-sky{transform:translate(100%,-8%)}
+.ab-home[data-active="staff"] .ab-staff{opacity:.6;transform:translateX(-22%)}
+.ab-home[data-active="clinic"] .ab-green{opacity:0}
+.ab-home[data-active="clinic"] .ab-clinic{opacity:.6;transform:translateX(24%)}
+
+.ab-settings{position:absolute;top:14px;right:14px;z-index:10;width:26px;height:26px;color:#fff;opacity:.85;
+  transition:transform .3s var(--ease),opacity .3s}
+.ab-settings:hover,.ab-settings:focus-visible{transform:rotate(90deg);opacity:1}
+.ab-settings svg{width:100%;height:100%}
+
+.ab-content{position:relative;z-index:1;flex:1;width:min(100%,820px);display:flex;flex-direction:column;
+  align-items:center;justify-content:space-evenly;text-align:center;gap:32px;animation:ab-rise 1s var(--ease) both}
+@keyframes ab-rise{from{opacity:0;transform:translateY(40px)}}
+
+.ab-tagline{font-family:"Fraunces",Georgia,serif;font-weight:500;font-size:clamp(30px,4.6vw,48px);letter-spacing:-.01em}
+.ab-tagline span:nth-child(1){color:hsl(152 55% 58%)}
+.ab-tagline span:nth-child(2){color:hsl(205 75% 72%)}
+.ab-tagline span:nth-child(3){color:var(--ember)}
+
+.ab-brand{display:flex;align-items:center;gap:clamp(16px,2.5vw,28px)}
+.ab-mark{width:clamp(84px,12vw,150px);aspect-ratio:1;background:#fff;border-radius:26%;display:grid;place-items:center;
+  overflow:hidden;box-shadow:0 20px 60px -20px hsl(205 45% 8%/.6)}
+.ab-mark img{width:86%;height:86%;object-fit:cover;object-position:center 38%}
+.ab-words{text-align:left}
+.ab-name{font-family:"Fraunces",Georgia,serif;font-weight:600;font-size:clamp(64px,12vw,150px);line-height:.9;letter-spacing:-.035em}
+.ab-sub{margin-top:10px!important;font-weight:600;font-size:clamp(11px,1.3vw,15px);letter-spacing:.22em;text-transform:uppercase;line-height:1.35}
+.ab-sub small{display:block;font-weight:500;opacity:.7;letter-spacing:.18em;font-size:inherit}
+
+.ab-label{font-size:20px;margin-bottom:32px!important;opacity:.95}
+.ab-paths{display:flex;gap:20px;justify-content:center}
+.ab-paths a{display:inline-flex;align-items:center;justify-content:center;padding:17px 27px;border-radius:1000px;
+  border:1px solid #fff;background:hsl(0 0% 100%/.1);color:#fff;font-size:17px;font-weight:400;letter-spacing:.02em;
+  line-height:1;text-transform:uppercase;text-decoration:none;white-space:nowrap;
+  transition:background-color .3s,box-shadow .3s,border-color .3s}
+.ab-paths a[data-path="staff"]:hover,.ab-paths a[data-path="staff"]:focus-visible{
+  background:var(--green-glow);border-color:transparent;box-shadow:0 0 20px 10px hsl(152 55% 44%/.45);outline:none}
+.ab-paths a[data-path="clinic"]:hover,.ab-paths a[data-path="clinic"]:focus-visible{
+  background:var(--sky);border-color:transparent;box-shadow:0 0 20px 10px hsl(205 70% 58%/.45);outline:none}
+.ab-note{margin-top:28px!important;font-size:14px;opacity:.75;line-height:1.5}
+.ab-note a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+.ab-note a:hover{color:var(--ember-soft)}
+
+@media (max-width:719px){
+  .ab-paths{flex-direction:column}
+  .ab-person{display:none}
+  .ab-label{margin-bottom:16px!important}
+  .ab-brand{flex-direction:column}
+  .ab-words{text-align:center}
+}
+@media (prefers-reduced-motion:reduce){
+  .ab-home *,.ab-home{animation:none!important;transition:none!important}
+}
+`;
